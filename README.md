@@ -88,8 +88,29 @@ node_modules/.bin/tsx scripts/test-mock.ts warning
 
 ```bash
 docker build -t earthquake-alerts .
-docker run --env-file .env earthquake-alerts
+docker run --env-file .env -p 3000:3000 earthquake-alerts
 ```
+
+## HTTP test endpoints
+
+The worker also exposes a small HTTP server on `PORT` (default `3000`) so the test scripts can be triggered remotely once deployed:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Health check (used by Railway) |
+| `GET /test/feed` | Fetches the live USGS feed and returns events that *would* alert |
+| `GET /test/mock` | Sends all three mock alerts to Slack |
+| `GET /test/mock/info` \| `/warning` \| `/evacuate` | Sends a single mock alert of that severity |
+
+Set `DRY_RUN=true` to make `/test/mock` print the payload instead of posting to Slack.
+
+## Deploy to Railway
+
+1. Push this repo to GitHub.
+2. In Railway, **New Project → Deploy from GitHub repo** and pick this repo. The included `railway.json` selects the Dockerfile builder and sets `/health` as the health check.
+3. Under **Variables**, add `SLACK_WEBHOOK_URL`. Railway injects `PORT` automatically.
+4. Under **Settings → Networking**, click **Generate Domain** to get a public URL.
+5. Hit `https://<your-domain>/test/mock/info` to verify the deploy end-to-end.
 
 ## Data source
 
