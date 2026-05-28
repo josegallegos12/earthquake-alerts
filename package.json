@@ -1,0 +1,22 @@
+{
+  "name": "earthquake-alerts",
+  "version": "1.0.0",
+  "description": "CDMX earthquake alert system — USGS feed → Slack",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/worker.ts",
+    "dev": "tsx --watch src/worker.ts",
+    "test:feed": "tsx scripts/test-feed.ts",
+    "test:feed:dry": "DRY_RUN=true tsx scripts/test-feed.ts",
+    "test:mock": "DRY_RUN=true tsx scripts/test-mock.ts",
+    "test:mock:slack": "tsx scripts/test-mock.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.22.3",
+    "typescript": "^5.5.0"
+  }
+}
